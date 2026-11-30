@@ -26,7 +26,8 @@ export function buildMetadata(page: SeoPage): Metadata {
 
   return {
     metadataBase: new URL(SITE_CONFIG.url),
-    title,
+    // « absolute » : évite que le gabarit du layout ajoute une 2e fois « | Serrurier 94 Pro ».
+    title: { absolute: title },
     description: page.description,
     ...(page.keywords?.length ? { keywords: [...page.keywords] } : {}),
     alternates: { canonical: url },
