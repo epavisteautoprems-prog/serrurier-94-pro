@@ -317,41 +317,6 @@ export default function Page() {
           </p>
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Témoignages clients (94)</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {[
-              {
-                name: "Marie-Claire D.",
-                ville: "Vincennes",
-                text: "Changement de cylindre après perte de clés. Devis clair, pose rapide, fermeture fluide. Très pro.",
-              },
-              {
-                name: "Samir K.",
-                ville: "Ivry-sur-Seine",
-                text: "Serrure 3 points posée sur une porte d’appartement. Réglages soignés, explications, aucun forçage.",
-              },
-              {
-                name: "Nadia P.",
-                ville: "Créteil",
-                text: "Après tentative d’effraction, mise en sécurité le soir même + facture assurance. Rassurant et transparent.",
-              },
-              {
-                name: "Olivier R.",
-                ville: "Saint-Maur-des-Fossés",
-                text: "Passage en cylindre renforcé + protection. Bon conseil, pas de survente, résultat solide.",
-              },
-            ].map((t) => (
-              <article key={t.name} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">
-                  {t.name} • <span className="text-brand-navy">{t.ville}</span>
-                </p>
-                <p className="mt-2 text-sm text-amber-600">⭐⭐⭐⭐⭐</p>
-                <p className="mt-3 text-sm leading-7 text-slate-700">“{t.text}”</p>
-              </article>
-            ))}
-          </div>
-        </section>
 
         <section className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Nos villes principales (maillage local)</h2>

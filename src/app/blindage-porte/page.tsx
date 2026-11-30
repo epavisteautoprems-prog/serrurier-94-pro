@@ -314,41 +314,6 @@ export default function Page() {
           </ul>
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Témoignages clients (94)</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {[
-              {
-                name: "Jean-Pierre M.",
-                ville: "Maisons-Alfort",
-                text: "Blindage + serrure renforcée, travail très propre. Fermeture fluide, explications claires, facture ok.",
-              },
-              {
-                name: "Aïcha L.",
-                ville: "Villejuif",
-                text: "Après tentative d’effraction, mise en sécurité puis blindage. Rassurant, pas de survente, résultat solide.",
-              },
-              {
-                name: "Thomas R.",
-                ville: "Créteil",
-                text: "Conseils A2P pertinents, devis détaillé, pose en demi-journée. Très satisfait du résultat.",
-              },
-              {
-                name: "Sarah K.",
-                ville: "Vincennes",
-                text: "Copropriété exigeante: solution compatible + esthétique propre. Fermeture nickel, délai respecté.",
-              },
-            ].map((t) => (
-              <article key={t.name} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">
-                  {t.name} • <span className="text-brand-navy">{t.ville}</span>
-                </p>
-                <p className="mt-2 text-sm text-amber-600">⭐⭐⭐⭐⭐</p>
-                <p className="mt-3 text-sm leading-7 text-slate-700">“{t.text}”</p>
-              </article>
-            ))}
-          </div>
-        </section>
 
         <section className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Nos villes principales (maillage local)</h2>

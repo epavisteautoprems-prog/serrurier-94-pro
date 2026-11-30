@@ -45,7 +45,7 @@ export default function Page({ params }: { params: Params }) {
   const base = SITE_CONFIG.url.replace(/\/+$/, "");
   const path = `/blog/${post.meta.slug}`;
   const pageUrl = `${base}${path}`;
-  const authorName = post.meta.author ?? "Thomas R., Serrurier agréé 94";
+  const authorName = post.meta.author ?? SITE_CONFIG.name;
 
   return (
     <div className="bg-white">

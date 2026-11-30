@@ -303,41 +303,6 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Témoignages clients (94)</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {[
-              {
-                name: "Karim B.",
-                ville: "Créteil",
-                text: "Porte claquée un dimanche soir. Arrivée rapide, ouverture propre, tarif annoncé respecté. Très pro.",
-              },
-              {
-                name: "Sophie L.",
-                ville: "Fontenay-sous-Bois",
-                text: "Clé cassée dans la serrure. Extraction + remise en service, explications claires et facture pour assurance.",
-              },
-              {
-                name: "Ahmed S.",
-                ville: "Vitry-sur-Seine",
-                text: "Serrure bloquée en rentrant. Dépannage efficace, pas de remplacement inutile. Je recommande.",
-              },
-              {
-                name: "Marie-Claire D.",
-                ville: "Vincennes",
-                text: "Porte blindée qui accroche, ouverture + réglage. Travail propre et rassurant, prix clair.",
-              },
-            ].map((t) => (
-              <article key={t.name} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">
-                  {t.name} • <span className="text-brand-navy">{t.ville}</span>
-                </p>
-                <p className="mt-2 text-sm text-amber-600">⭐⭐⭐⭐⭐</p>
-                <p className="mt-3 text-sm leading-7 text-slate-700">“{t.text}”</p>
-              </article>
-            ))}
-          </div>
-        </section>
 
         <section className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Nos villes les plus demandées</h2>
