@@ -190,7 +190,7 @@ export function articleJsonLd(args: {
     description: args.description,
     datePublished: args.datePublished,
     dateModified: args.dateModified ?? args.datePublished,
-    author: { "@type": "Person", name: args.authorName },
+    author: { "@type": "Organization", "@id": `${SITE_CONFIG.url.replace(/\/+$/, "")}/#organization`, name: args.authorName },
     publisher: {
       "@type": "Organization",
       name: SITE_CONFIG.name,
