@@ -32,7 +32,7 @@ export function Header() {
           </span>
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-base font-bold text-brand-navy">{SITE_CONFIG.name}</span>
-            <span className="block truncate text-xs text-slate-600">Artisan serrurier · Val-de-Marne</span>
+            <span className="block truncate text-xs text-slate-600">Val-de-Marne (94)</span>
           </span>
         </Link>
 

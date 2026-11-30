@@ -48,7 +48,7 @@ export function HeroSection() {
             <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-white/90 sm:flex sm:flex-wrap sm:gap-x-6">
               <li className="flex items-center gap-2">
                 <AwardIcon size={18} className="text-orange-300" />
-                {SITE_CONFIG.experienceYears} ans d&apos;expérience
+                {`${SITE_CONFIG.experienceYears} ans d’expérience`}
               </li>
               <li className="flex items-center gap-2">
                 <CheckIcon size={18} className="text-orange-300" />
@@ -80,7 +80,7 @@ export function HeroSection() {
               </p>
             </div>
 
-            <div className="absolute -bottom-6 -left-8 w-64 rounded-2xl bg-white p-4 text-slate-900 shadow-xl ring-1 ring-black/5">
+            <div className="absolute -bottom-6 -left-10 w-80 rounded-2xl bg-white p-4 text-slate-900 shadow-xl ring-1 ring-black/5">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Prix annoncés à l&apos;avance</p>
               <ul className="mt-2 space-y-1.5 text-sm">
                 {PRICES.map((p) => (
