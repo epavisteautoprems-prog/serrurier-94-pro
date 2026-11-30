@@ -96,7 +96,43 @@ async function sendViaFormSubmit(payload: ContactPayload) {
   }
 }
 
+/** Envoi via Resend (https://resend.com) si RESEND_API_KEY est défini dans Vercel. */
+async function sendViaResend(apiKey: string, payload: ContactPayload) {
+  const to = leadsTo();
+  const from = env("RESEND_FROM") ?? `${SITE_CONFIG.name} <onboarding@resend.dev>`;
+  const text = [
+    `Nouvelle demande (${SITE_CONFIG.name})`,
+    "",
+    `Prénom: ${payload.prenom}`,
+    `Téléphone: ${payload.telephone}`,
+    `Prestation: ${payload.prestation}`,
+    `Urgence: ${payload.urgence}`,
+    `Ville: ${payload.ville}`,
+    `Page: ${payload.page || "-"}`,
+  ].join("\n");
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      subject: `Demande ${payload.prestation} · ${payload.ville} · ${payload.urgence}`,
+      text,
+    }),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  }
+}
+
 async function sendLeadEmail(args: { payload: ContactPayload; req: Request }) {
+  const resendKey = env("RESEND_API_KEY");
+  if (resendKey) {
+    await sendViaResend(resendKey, args.payload);
+    return;
+  }
+
   const smtp = readSmtpConfig();
   if (!smtp) {
     await sendViaFormSubmit(args.payload);
