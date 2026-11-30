@@ -15,7 +15,6 @@ const STATIC_ROUTES: readonly { path: string; priority: number }[] = [
   { path: "/faq", priority: 0.8 },
   { path: "/contact", priority: 0.75 },
   { path: "/a-propos", priority: 0.6 },
-  { path: "/mentions-legales", priority: 0.2 },
   { path: "/blog", priority: 0.7 },
   { path: "/serrurier-pas-cher-94", priority: 0.88 },
   { path: "/serrurier-urgence-94", priority: 0.88 },
