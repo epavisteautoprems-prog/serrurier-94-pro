@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { SERVICES, SITE_CONFIG, VILLES_94 } from "@/lib/constants";
+import { PhoneIcon } from "@/components/ui/Icons";
 
 type PrestationValue =
   | "Ouverture de porte"
@@ -119,7 +120,7 @@ export function QuoteForm({ defaultVille }: { defaultVille?: string }) {
               className="mt-3 inline-flex rounded-xl bg-brand-orange px-4 py-3 text-sm font-semibold text-white shadow-sm"
               href={SITE_CONFIG.phoneHref}
             >
-              📞 {SITE_CONFIG.phone}
+              <PhoneIcon size={18} className="mr-1.5 inline -mt-0.5" /><span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>
             </a>
           </div>
         </div>

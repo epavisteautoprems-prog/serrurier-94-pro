@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
+import { ChevronDownIcon } from "@/components/ui/Icons";
 
 export function GeoTrustSection() {
   return (
     <section className="border-y border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-12 container-safe">
+      <div className="mx-auto max-w-4xl px-4 py-12 container-safe">
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
           Votre Serrurier de Confiance dans tout le Val-de-Marne (94)
         </h2>
@@ -19,6 +20,12 @@ export function GeoTrustSection() {
             <strong>Alfortville</strong>, une équipe connaît les contraintes du terrain: accès copropriété, parkings,
             interphones, circulation aux heures de pointe.
           </p>
+          <details className="group">
+            <summary className="inline-flex items-center gap-1 text-sm font-semibold text-brand-navy">
+              Lire la suite
+              <ChevronDownIcon size={16} className="transition group-open:rotate-180" />
+            </summary>
+            <div className="mt-4 space-y-4">
           <p>
             Nos <strong>temps d&apos;intervention</strong> sont annoncés au téléphone selon votre secteur: en moyenne{" "}
             <strong>15 à 20 minutes</strong> sur les axes centraux du 94 (Créteil, Vincennes, Saint-Maur, Maisons-Alfort),
@@ -50,6 +57,8 @@ export function GeoTrustSection() {
             pavillon à Chennevières, le principe reste identique — un <strong>serrurier de confiance dans le 94</strong>{" "}
             doit pouvoir expliquer le problème, proposer une solution juste, et la facturer comme annoncé.
           </p>
+            </div>
+          </details>
         </div>
       </div>
     </section>

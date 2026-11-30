@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE_CONFIG, VILLES_94 } from "@/lib/constants";
+import { PhoneIcon } from "@/components/ui/Icons";
 
 type Props = {
   title: string;
@@ -29,7 +30,7 @@ export function SeoLandingShell({ title, children }: Props) {
             href={SITE_CONFIG.phoneHref}
             className="mt-4 inline-flex rounded-xl bg-brand-orange px-6 py-4 text-lg font-bold text-white shadow-md"
           >
-            📞 {SITE_CONFIG.phone}
+            <PhoneIcon size={18} className="mr-1.5 inline -mt-0.5" /><span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>
           </Link>
         </section>
 

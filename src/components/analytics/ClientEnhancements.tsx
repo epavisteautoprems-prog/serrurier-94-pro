@@ -7,14 +7,6 @@ const FloatingPhoneButton = dynamic(
   () => import("@/components/layout/FloatingPhoneButton").then((m) => m.FloatingPhoneButton),
   { ssr: false },
 );
-const CallbackWidget = dynamic(
-  () => import("@/components/layout/CallbackWidget").then((m) => m.CallbackWidget),
-  { ssr: false },
-);
-const ChatWidget = dynamic(
-  () => import("@/components/layout/ChatWidget").then((m) => m.ChatWidget),
-  { ssr: false },
-);
 const ConversionTracker = dynamic(
   () => import("@/components/analytics/ConversionTracker").then((m) => m.ConversionTracker),
   { ssr: false },
@@ -55,8 +47,6 @@ export function ClientEnhancements() {
       {phoneUi ? <FloatingPhoneButton /> : null}
       {heavyWidgets ? (
         <>
-          <CallbackWidget />
-          <ChatWidget />
           <ConversionTracker />
         </>
       ) : null}

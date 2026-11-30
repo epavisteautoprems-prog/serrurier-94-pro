@@ -1,10 +1,14 @@
 import Link from "next/link";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { notFound } from "next/navigation";
 import { SERVICES, SITE_CONFIG, getVilleBySlug } from "@/lib/constants";
 import { faqPageJsonLd, localBusinessJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { QuoteForm } from "@/components/home/QuoteForm";
+import { Realisations } from "@/components/home/Realisations";
+import { realisationsForVille, REALISATIONS } from "@/lib/realisations";
+import { PhoneIcon } from "@/components/ui/Icons";
 
 type Props = { slug: string };
 
@@ -67,6 +71,7 @@ export function VillePageTemplate({ slug }: Props) {
       );
 
   const delai = ville.delai ?? `${SITE_CONFIG.delai} (selon trafic)`;
+  const localPhotos = realisationsForVille(ville.slug);
   const localAddress = SITE_CONFIG.locations.find((l) => l.addressLocality === ville.name);
   const introHint = ville.introHint ?? `Dans ${ville.name}, autour de ${quartiers}`;
   const { v1, v2, v3 } = sentenceVariants(seed);
@@ -193,7 +198,7 @@ export function VillePageTemplate({ slug }: Props) {
             href={SITE_CONFIG.phoneHref}
             className="rounded-xl bg-brand-orange px-6 py-4 text-center text-lg font-bold text-white shadow-md"
           >
-            📞 {SITE_CONFIG.phone}
+            <PhoneIcon size={18} className="mr-1.5 inline -mt-0.5" /><span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>
           </Link>
           <Link
             href="/contact"
@@ -230,7 +235,7 @@ export function VillePageTemplate({ slug }: Props) {
                 <div key={s.slug} className="flex items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4">
                   <div>
                     <p className="text-sm font-semibold text-slate-900">
-                      <span className="mr-2">{s.icon}</span>
+                      <ServiceIcon slug={s.slug} />
                       {s.name}
                     </p>
                     <p className="mt-1 text-xs text-slate-600">{s.description}</p>
@@ -245,6 +250,16 @@ export function VillePageTemplate({ slug }: Props) {
           </div>
         </section>
 
+        {localPhotos.length > 0 ? (
+          <Realisations
+            embedded
+            title={`Nos réalisations à ${ville.name}`}
+            intro={`Photos réelles de chantiers réalisés à ${ville.name} et dans le Val-de-Marne.`}
+            items={[...localPhotos, ...REALISATIONS.filter((r) => r.ville !== ville.slug)]}
+            limit={4}
+          />
+        ) : null}
+
         <section className="mt-12 rounded-3xl border border-slate-200 bg-slate-50 p-6">
           <h2 className="text-xl font-bold tracking-tight text-slate-900">Quartiers desservis à {ville.name}</h2>
           <p className="mt-3 text-sm leading-7 text-slate-700">
@@ -252,7 +267,7 @@ export function VillePageTemplate({ slug }: Props) {
           </p>
           {localAddress ? (
             <p className="mt-3 text-sm leading-7 text-slate-700">
-              🔓 Porte claquée ou clés perdues ?{" "}
+              Porte claquée ou clés perdues ?{" "}
               <Link className="font-semibold text-brand-navy hover:underline" href={`/ouverture-porte-${slug}`}>
                 Ouverture de porte à {ville.name}
               </Link>
@@ -261,7 +276,7 @@ export function VillePageTemplate({ slug }: Props) {
           ) : null}
           {localAddress ? (
             <p className="mt-3 text-sm leading-7 text-slate-700">
-              📍 Notre adresse à {ville.name} : <strong>{localAddress.streetAddress}, {localAddress.postalCode} {localAddress.addressLocality}</strong>.
+              Notre adresse à {ville.name} : <strong>{localAddress.streetAddress}, {localAddress.postalCode} {localAddress.addressLocality}</strong>.
             </p>
           ) : null}
         </section>

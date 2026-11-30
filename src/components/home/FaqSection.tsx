@@ -23,7 +23,7 @@ export function FaqSection() {
     },
     {
       q: "Comment se passe un blindage de porte ?",
-      a: "Diagnostic gratuit, devis écrit, pose en demi-journée selon configuration. Garantie décennale incluse.",
+      a: "Diagnostic gratuit, devis écrit, pose en demi-journée selon configuration.",
     },
     {
       q: "Vous travaillez avec les assurances ?",
@@ -47,7 +47,7 @@ export function FaqSection() {
     },
     {
       q: "Quelle garantie sur les travaux ?",
-      a: "Garantie pièces et main d’œuvre selon intervention, et garantie décennale sur les travaux de blindage concernés.",
+      a: "Garantie pièces et main d’œuvre selon intervention.",
     },
     {
       q: "Intervenez-vous pour les copropriétés ?",

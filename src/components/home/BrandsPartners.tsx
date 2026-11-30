@@ -53,30 +53,31 @@ export function BrandsPartners() {
   return (
     <section className="bg-brand-bg">
       <div className="mx-auto max-w-6xl px-4 py-12 container-safe">
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Nos marques partenaires</h2>
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Les marques que nous posons et dépannons</h2>
         <p className="mt-3 max-w-3xl text-sm text-slate-700">
-          Le bon matériel dépend de votre porte, de votre budget et parfois des exigences de l’assurance. Voici les marques que l’on rencontre le plus souvent en Val-de-Marne (94) et que nous pouvons intégrer dans une sécurisation cohérente.
+          Le bon matériel dépend de votre porte, de votre budget et parfois des exigences de l’assurance. Voici les marques que l’on rencontre le plus souvent dans le Val-de-Marne (94) : nous les installons, les entretenons et les dépannons.
         </p>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {brands.map((b) => (
-            <article key={b.name} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex h-32 w-full items-center justify-center bg-white p-6">
+            <div
+              key={b.name}
+              title={b.desc}
+              className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-4"
+            >
+              <div className="flex h-14 w-full items-center justify-center">
                 <Image
                   src={b.logo.src}
                   alt={b.logo.alt}
-                  width={220}
-                  height={80}
-                  sizes="220px"
-                  className="h-auto w-auto max-w-full object-contain"
+                  width={160}
+                  height={56}
+                  sizes="160px"
+                  className="h-auto max-h-14 w-auto max-w-full object-contain"
                   loading="lazy"
                 />
               </div>
-              <div className="p-5">
-                <h3 className="text-base font-semibold text-slate-900">{b.name}</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-700">{b.desc}</p>
-              </div>
-            </article>
+              <p className="text-sm font-semibold text-slate-800">{b.name}</p>
+            </div>
           ))}
         </div>
       </div>

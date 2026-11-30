@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SERVICES } from "@/lib/constants";
+import { SERVICE_ICONS, KeyIcon } from "@/components/ui/Icons";
 
 export function ServicesGrid() {
   return (
@@ -14,7 +15,9 @@ export function ServicesGrid() {
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s) => (
+          {SERVICES.map((s) => {
+            const Icon = SERVICE_ICONS[s.slug] ?? KeyIcon;
+            return (
             <Link
               key={s.slug}
               href={`/${s.slug}`}
@@ -22,21 +25,22 @@ export function ServicesGrid() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-lg font-semibold text-slate-900">
-                    <span className="mr-2">{s.icon}</span>
-                    {s.name}
-                  </p>
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-orange-50 text-brand-orange">
+                    <Icon size={22} />
+                  </span>
+                  <p className="mt-4 text-lg font-semibold text-slate-900">{s.name}</p>
                   <p className="mt-1 text-sm text-slate-600">{s.description}</p>
                 </div>
-                <span className="rounded-full bg-brand-bg px-3 py-1 text-xs font-semibold text-brand-navy">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-bg px-3 py-1 text-xs font-semibold text-brand-navy">
                   {s.prix}
                 </span>
               </div>
               <p className="mt-5 text-sm font-semibold text-brand-navy group-hover:underline">
-                Voir la page service →
+                En savoir plus →
               </p>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

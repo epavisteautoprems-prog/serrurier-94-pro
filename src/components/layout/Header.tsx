@@ -1,52 +1,57 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
+import { KeyIcon, PhoneIcon } from "@/components/ui/Icons";
 
 const NAV = [
   { href: "/urgence-serrurier", label: "Urgence" },
+  { href: "/ouverture-porte", label: "Ouverture de porte" },
+  { href: "/blindage-porte", label: "Blindage" },
   { href: "/tarifs", label: "Tarifs" },
+  { href: "/blog", label: "Conseils" },
   { href: "/faq", label: "FAQ" },
-  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
 export function Header() {
   return (
-    <header className="w-full bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 container-safe">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-navy text-white shadow-sm">
-            🔑
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+      <div className="hidden bg-brand-navy text-white md:block">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-1.5 text-xs container-safe">
+          <p>
+            <span className="font-semibold">Urgence 24h/24 et 7j/7</span> · Intervention en {SITE_CONFIG.delai} dans tout le
+            Val-de-Marne
+          </p>
+          <p className="text-white/85">Ouverture de porte dès 89 € · Devis gratuit avant intervention</p>
+        </div>
+      </div>
+
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 md:py-3 container-safe">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5" aria-label={`${SITE_CONFIG.name} — accueil`}>
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-navy text-white shadow-sm">
+            <KeyIcon size={20} />
           </span>
-          <span className="leading-tight">
-            <span className="block text-sm font-semibold text-brand-navy">
-              {SITE_CONFIG.name}
-            </span>
-            <span className="block text-xs text-slate-600">{SITE_CONFIG.tagline}</span>
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate text-base font-bold text-brand-navy">{SITE_CONFIG.name}</span>
+            <span className="block truncate text-xs text-slate-600">Artisan serrurier · Val-de-Marne</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-slate-700 md:flex">
+        <nav className="hidden items-center gap-6 text-sm font-medium text-slate-700 lg:flex" aria-label="Navigation principale">
           {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="transition hover:text-brand-navy"
-            >
+            <Link key={item.href} href={item.href} className="transition hover:text-brand-navy">
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link
-            href={SITE_CONFIG.phoneHref}
-            className="rounded-full bg-brand-orange px-4 py-2.5 text-base font-bold text-white shadow-md transition hover:bg-brand-orange/90 sm:px-5"
-          >
-            📞 {SITE_CONFIG.phone}
-          </Link>
-        </div>
+        <Link
+          href={SITE_CONFIG.phoneHref}
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-orange px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-orange-700 sm:text-base"
+        >
+          <PhoneIcon size={18} />
+          <span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>
+        </Link>
       </div>
     </header>
   );
 }
-

@@ -4,11 +4,11 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { TrustBar } from "@/components/home/TrustBar";
 import { QuoteForm } from "@/components/home/QuoteForm";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
+import { Realisations } from "@/components/home/Realisations";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { ZonesSection } from "@/components/home/ZonesSection";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { BrandsPartners } from "@/components/home/BrandsPartners";
-import { GuaranteesSection } from "@/components/home/GuaranteesSection";
 import { ZonesInterventionRich } from "@/components/home/ZonesInterventionRich";
 import { GeoTrustSection } from "@/components/home/GeoTrustSection";
 import { buildMetadata } from "@/lib/seo";
@@ -41,14 +41,14 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       <HeroSection />
-      <GeoTrustSection />
       <TrustBar />
-      <QuoteForm />
       <ServicesGrid />
+      <QuoteForm />
+      <Realisations />
       <HowItWorks />
       <WhyChooseUs />
       <BrandsPartners />
-      <GuaranteesSection />
+      <GeoTrustSection />
       <ZonesSection />
       <ZonesInterventionRich />
       <StatsSection />

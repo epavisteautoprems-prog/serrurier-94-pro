@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { SITE_CONFIG } from "@/lib/constants";
 import { faqPageJsonLd, serviceJsonLd } from "@/lib/schema";
+import { PhoneIcon } from "@/components/ui/Icons";
 
 export type OuverturePorteLocaleProps = {
   ville: string;
@@ -51,7 +52,7 @@ export function OuverturePorteLocale(p: OuverturePorteLocaleProps) {
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <Link href={SITE_CONFIG.phoneHref} className="rounded-xl bg-brand-orange px-6 py-4 text-center text-lg font-bold text-white shadow-md">
-          📞 {SITE_CONFIG.phone}
+          <PhoneIcon size={18} className="mr-1.5 inline -mt-0.5" /><span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>
         </Link>
         <Link href="/contact" className="rounded-xl border border-slate-300 px-6 py-4 text-center text-base font-semibold text-slate-900">
           Demander un rappel →
@@ -96,7 +97,7 @@ export function OuverturePorteLocale(p: OuverturePorteLocaleProps) {
         </ul>
         {location ? (
           <p className="mt-4 text-sm leading-7 text-slate-700">
-            📍 Notre adresse à {p.ville} : <strong>{location.streetAddress}, {location.postalCode} {location.addressLocality}</strong>.
+            Notre adresse à {p.ville} : <strong>{location.streetAddress}, {location.postalCode} {location.addressLocality}</strong>.
           </p>
         ) : null}
       </section>

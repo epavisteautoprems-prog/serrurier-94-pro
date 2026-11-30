@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import type { Metadata } from "next";
 import { SITE_CONFIG, SERVICES, VILLES_94 } from "@/lib/constants";
 import { buildMetadata, serviceMeta } from "@/lib/seo";
@@ -196,7 +197,7 @@ export default function Page() {
                 className="rounded-2xl border border-slate-200 bg-white px-4 py-4 text-sm shadow-sm transition hover:border-slate-300"
               >
                 <p className="font-semibold text-slate-900">
-                  <span className="mr-2">{s.icon}</span>
+                  <ServiceIcon slug={s.slug} />
                   {s.name}
                 </p>
                 <p className="mt-1 text-xs text-slate-600">{s.description}</p>

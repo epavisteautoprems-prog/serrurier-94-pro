@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE_CONFIG, SERVICES, VILLES_94 } from "@/lib/constants";
+import { PhoneIcon } from "@/components/ui/Icons";
 
 const LONG_TAIL = [
   { href: "/serrurier-pas-cher-94", label: "Serrurier pas cher 94" },
@@ -31,7 +32,7 @@ export function Footer() {
               href={SITE_CONFIG.phoneHref}
               className="inline-flex rounded-full bg-brand-orange px-5 py-3 text-lg font-bold text-white shadow-md transition hover:bg-brand-orange/90"
             >
-              📞 {SITE_CONFIG.phone}
+              <PhoneIcon size={18} className="mr-1.5 inline -mt-0.5" /><span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>
             </Link>
             <p className="text-sm text-slate-600">
               <Link className="font-medium text-brand-navy hover:underline" href={SITE_CONFIG.googleMapsUrl}>
@@ -79,7 +80,6 @@ export function Footer() {
               <li>✓ Devis gratuit avant intervention</li>
               <li>✓ Aucune surprise sur la facture</li>
               <li>✓ Serrures et installations certifiées A2P (selon projet)</li>
-              <li>✓ Garantie décennale sur travaux de blindage concernés</li>
             </ul>
           </div>
         </div>

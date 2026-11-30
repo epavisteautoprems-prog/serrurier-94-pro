@@ -3,10 +3,7 @@ import "./globals.css";
 import { SITE_CONFIG } from "@/lib/constants";
 import { localBusinessJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { StickyTopBar } from "@/components/layout/StickyTopBar";
-import { PriceBand } from "@/components/layout/PriceBand";
 import { Header } from "@/components/layout/Header";
-import { TrustSignalsStrip } from "@/components/layout/TrustSignalsStrip";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingCTA } from "@/components/layout/FloatingCTA";
 import { ClientEnhancements } from "@/components/analytics/ClientEnhancements";
@@ -68,11 +65,8 @@ export default function RootLayout({
         <JsonLd data={localBusinessJsonLd({ pageUrl: SITE_CONFIG.url })} />
         <JsonLd data={websiteJsonLd({ siteUrl: SITE_CONFIG.url })} />
         <JsonLd data={organizationJsonLd({ siteUrl: SITE_CONFIG.url })} />
-        <StickyTopBar />
-        <PriceBand />
         <Header />
-        <TrustSignalsStrip />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pb-20 md:pb-0">{children}</main>
         <Footer />
         <FloatingCTA />
         <ClientEnhancements />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import type { Metadata } from "next";
 import { SERVICES, SITE_CONFIG } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
@@ -64,7 +65,7 @@ export default function Page() {
             {SERVICES.map((s) => (
               <div key={s.slug} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                 <p className="text-base font-semibold text-slate-900">
-                  <span className="mr-2">{s.icon}</span>
+                  <ServiceIcon slug={s.slug} />
                   {s.name}
                 </p>
                 <p className="mt-2 text-sm text-slate-700">{s.description}</p>

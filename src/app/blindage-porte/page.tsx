@@ -5,6 +5,8 @@ import { buildMetadata, serviceMeta } from "@/lib/seo";
 import { faqPageJsonLd, localBusinessJsonLd, serviceJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
+import { Realisations } from "@/components/home/Realisations";
+import { REALISATIONS } from "@/lib/realisations";
 
 const PAGE_PATH = "/blindage-porte" as const;
 
@@ -93,7 +95,7 @@ export default function Page() {
         </nav>
 
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Blindage de Porte Val-de-Marne (94) | Certifié A2P · Garantie Décennale
+          Blindage de Porte Val-de-Marne (94) | Certifié A2P · Devis gratuit
         </h1>
         <p className="mt-4 max-w-3xl text-sm text-slate-700">
           Le blindage de porte est l’une des améliorations les plus efficaces pour réduire le risque d’effraction. Dans le Val-de-Marne (94), beaucoup d’intrusions se jouent sur des points simples: porte fragilisée, bâti peu rigide, cylindre accessible, absence de renforts. Un blindage bien conçu associe{" "}
@@ -254,6 +256,15 @@ export default function Page() {
             La bonne méthode: documenter les dégâts (photos), vérifier les garanties (effraction, vandalisme, vol de clés selon option), puis faire intervenir un serrurier val-de-marne capable de fournir une facture détaillée. Le point clé: éviter les remplacements non justifiés. Un blindage porte Val-de-Marne 94 peut être pertinent en prévention ou après incident, mais il doit être cohérent et expliqué. On vous aide à structurer le dossier: matériel posé, raisons du remplacement, et éléments utiles pour l’assureur.
           </p>
         </section>
+
+        <Realisations
+          embedded
+          title="Nos portes blindées posées dans le Val-de-Marne"
+          intro="De vraies photos de nos chantiers : blindage de porte existante et pose de portes blindées chez nos clients du 94."
+          items={REALISATIONS.filter((r) => r.service === "blindage-porte")}
+          limit={8}
+          showCta={false}
+        />
 
         <section className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Avant / après: ce que ça change</h2>

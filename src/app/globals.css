@@ -4,12 +4,16 @@
   --background: #ffffff;
   --foreground: #171717;
   --brand-navy: #1a237e;
-  --brand-orange: #f57c00;
+  --brand-orange: #ea580c;
   --brand-green: #2e7d32;
   --brand-bg: #f8f9fa;
 }
 
 @theme inline {
+  --color-brand-navy: #1a237e;
+  --color-brand-orange: #ea580c;
+  --color-brand-green: #2e7d32;
+  --color-brand-bg: #f8f9fa;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
@@ -18,35 +22,16 @@
     "Liberation Mono", "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
+  background: var(--brand-bg);
   color: var(--foreground);
 }
 
-.bg-brand-bg {
-  background-color: var(--brand-bg);
-}
-.text-brand-navy {
-  color: var(--brand-navy);
-}
-.bg-brand-navy {
-  background-color: var(--brand-navy);
-}
-.bg-brand-orange {
-  background-color: var(--brand-orange);
-}
-.text-brand-green {
-  color: var(--brand-green);
-}
 
 .container-safe {
   padding-left: max(1rem, env(safe-area-inset-left));
   padding-right: max(1rem, env(safe-area-inset-right));
 }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
