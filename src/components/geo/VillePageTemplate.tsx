@@ -252,6 +252,15 @@ export function VillePageTemplate({ slug }: Props) {
           </p>
           {localAddress ? (
             <p className="mt-3 text-sm leading-7 text-slate-700">
+              🔓 Porte claquée ou clés perdues ?{" "}
+              <Link className="font-semibold text-brand-navy hover:underline" href={`/ouverture-porte-${slug}`}>
+                Ouverture de porte à {ville.name}
+              </Link>
+              .
+            </p>
+          ) : null}
+          {localAddress ? (
+            <p className="mt-3 text-sm leading-7 text-slate-700">
               📍 Notre adresse à {ville.name} : <strong>{localAddress.streetAddress}, {localAddress.postalCode} {localAddress.addressLocality}</strong>.
             </p>
           ) : null}

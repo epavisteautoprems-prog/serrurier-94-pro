@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG, VILLES_94 } from "@/lib/constants";
-import { getAllPostSlugs } from "@/lib/blog";
+import { getAllPostSlugs, getPostBySlug } from "@/lib/blog";
 
 const STATIC_ROUTES: readonly { path: string; priority: number }[] = [
   { path: "/", priority: 1.0 },
@@ -22,6 +22,8 @@ const STATIC_ROUTES: readonly { path: string; priority: number }[] = [
   { path: "/ouverture-porte-sans-casse-94", priority: 0.88 },
   { path: "/serrurier-agree-94", priority: 0.88 },
   { path: "/serrurier-artisan-94", priority: 0.88 },
+  { path: "/ouverture-porte-saint-maur-des-fosses", priority: 0.9 },
+  { path: "/ouverture-porte-le-perreux-sur-marne", priority: 0.9 },
   { path: "/faux-serruriers", priority: 0.85 },
 ] as const;
 
@@ -46,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogPostUrls: MetadataRoute.Sitemap = getAllPostSlugs().map((slug) => ({
     url: `${base}/blog/${slug}`,
-    lastModified: now,
+    lastModified: new Date(getPostBySlug(slug).meta.date),
     changeFrequency: "monthly",
     priority: 0.7,
   }));

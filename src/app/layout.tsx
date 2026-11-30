@@ -10,6 +10,7 @@ import { TrustSignalsStrip } from "@/components/layout/TrustSignalsStrip";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingCTA } from "@/components/layout/FloatingCTA";
 import { ClientEnhancements } from "@/components/analytics/ClientEnhancements";
+import { CallAnalytics } from "@/components/analytics/CallAnalytics";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -75,6 +76,7 @@ export default function RootLayout({
         <Footer />
         <FloatingCTA />
         <ClientEnhancements />
+        <CallAnalytics />
       </body>
     </html>
   );
