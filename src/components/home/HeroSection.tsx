@@ -66,35 +66,20 @@ export function HeroSection() {
           </div>
 
           <div className="relative hidden md:block">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/20">
+            <div className="relative aspect-square overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/20">
               <Image
-                src="/realisations/porte-blindee-bleue-val-de-marne.webp"
-                alt="Porte blindée bleue posée par Serrurier 94 Pro dans le Val-de-Marne"
+                src="/realisations/artisan-serrurier-val-de-marne.webp"
+                alt="Artisan serrurier dans le Val-de-Marne : jour et nuit, agréé assurances, dépannage en urgence, prix annoncé à l'avance"
                 fill
                 priority
-                sizes="(min-width: 768px) 40vw, 100vw"
+                sizes="(min-width: 768px) 42vw, 100vw"
                 className="object-cover"
               />
-              <p className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white backdrop-blur">
-                Une de nos réalisations · Val-de-Marne
-              </p>
-            </div>
-
-            <div className="absolute -bottom-6 -left-10 w-80 rounded-2xl bg-white p-4 text-slate-900 shadow-xl ring-1 ring-black/5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Prix annoncés à l&apos;avance</p>
-              <ul className="mt-2 space-y-1.5 text-sm">
-                {PRICES.map((p) => (
-                  <li key={p.label} className="flex items-center justify-between gap-3">
-                    <span>{p.label}</span>
-                    <span className="font-bold text-brand-navy">{p.price}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
 
-        <ul className="mt-8 grid gap-2 rounded-2xl bg-white/5 p-4 text-sm ring-1 ring-white/10 md:hidden">
+        <ul className="mt-8 grid gap-2 rounded-2xl bg-white/5 p-4 text-sm ring-1 ring-white/10 md:grid-cols-3 md:gap-6">
           {PRICES.map((p) => (
             <li key={p.label} className="flex items-center justify-between gap-3">
               <span className="text-white/85">{p.label}</span>
