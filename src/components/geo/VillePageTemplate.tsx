@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PRIORITY_VILLES_SLUGS, SERVICES, SITE_CONFIG, getVilleBySlug } from "@/lib/constants";
-import { getRuesPrincipales } from "@/lib/ville-streets";
+import { SERVICES, SITE_CONFIG, getVilleBySlug } from "@/lib/constants";
 import { faqPageJsonLd, localBusinessJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
@@ -47,7 +46,8 @@ export function VillePageTemplate({ slug }: Props) {
   if (!ville) notFound();
 
   const seed = hashString(slug);
-  const isPriority = PRIORITY_VILLES_SLUGS.has(slug);
+  // Bloc local détaillé dès que la ville a des données locales réelles.
+  const isPriority = Boolean(ville.metros?.length || ville.specificites?.length);
   const base = SITE_CONFIG.url.replace(/\/+$/, "");
   const path = `/serrurier-${slug}`;
   const pageUrl = `${base}${path}`;
@@ -67,9 +67,9 @@ export function VillePageTemplate({ slug }: Props) {
       );
 
   const delai = ville.delai ?? `${SITE_CONFIG.delai} (selon trafic)`;
+  const localAddress = SITE_CONFIG.locations.find((l) => l.addressLocality === ville.name);
   const introHint = ville.introHint ?? `Dans ${ville.name}, autour de ${quartiers}`;
   const { v1, v2, v3 } = sentenceVariants(seed);
-  const rues = getRuesPrincipales(slug);
 
   const vieLocale = pick(
     [
@@ -210,9 +210,6 @@ export function VillePageTemplate({ slug }: Props) {
               Délai moyen: <strong>{delai}</strong>. En cas d’urgence (porte claquée, clé cassée, effraction), on priorise la mise en sécurité.
             </p>
             <p className="mt-3 text-sm text-slate-700">
-              Rues principales souvent desservies: <strong>{rues.join(" · ")}</strong>.
-            </p>
-            <p className="mt-3 text-sm text-slate-700">
               Quartiers couverts: <strong>{quartiers}</strong>.
             </p>
             {isPriority ? (
@@ -249,12 +246,15 @@ export function VillePageTemplate({ slug }: Props) {
         </section>
 
         <section className="mt-12 rounded-3xl border border-slate-200 bg-slate-50 p-6">
-          <h2 className="text-xl font-bold tracking-tight text-slate-900">Rues & quartiers à {ville.name}</h2>
+          <h2 className="text-xl font-bold tracking-tight text-slate-900">Quartiers desservis à {ville.name}</h2>
           <p className="mt-3 text-sm leading-7 text-slate-700">
-            Nous intervenons régulièrement le long des axes où circulent les riverains — notamment{" "}
-            <strong>{rues.slice(0, 3).join(", ")}</strong> — ainsi que dans les quartiers suivants:{" "}
-            <strong>{quartiers}</strong>. Indiquez l’accès (code, interphone, parking) pour optimiser le délai.
+            Nous intervenons dans toute la commune, notamment : <strong>{quartiers}</strong>. Indiquez l’accès (code, interphone, parking) pour optimiser le délai.
           </p>
+          {localAddress ? (
+            <p className="mt-3 text-sm leading-7 text-slate-700">
+              📍 Notre adresse à {ville.name} : <strong>{localAddress.streetAddress}, {localAddress.postalCode} {localAddress.addressLocality}</strong>.
+            </p>
+          ) : null}
         </section>
 
         <section className="mt-12">
