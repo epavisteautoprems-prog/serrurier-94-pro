@@ -16,9 +16,10 @@ export function generateStaticParams(): Params[] {
   return getAllPostSlugs().map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { slug } = await params;
   try {
-    const post = getPostBySlug(params.slug);
+    const post = getPostBySlug(slug);
     return buildMetadata({
       title: post.meta.title,
       description: post.meta.description,
@@ -28,16 +29,17 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
     return buildMetadata({
       title: "Article blog serrurier 94",
       description: "Article blog serrurerie Val-de-Marne (94).",
-      path: `/blog/${params.slug}`,
+      path: `/blog/${slug}`,
       noindex: true,
     });
   }
 }
 
-export default function Page({ params }: { params: Params }) {
+export default async function Page({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
   let post: ReturnType<typeof getPostBySlug>;
   try {
-    post = getPostBySlug(params.slug);
+    post = getPostBySlug(slug);
   } catch {
     notFound();
   }
