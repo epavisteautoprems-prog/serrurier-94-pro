@@ -15,10 +15,6 @@ const ChatWidget = dynamic(
   () => import("@/components/layout/ChatWidget").then((m) => m.ChatWidget),
   { ssr: false },
 );
-const LiveInterventionCounter = dynamic(
-  () => import("@/components/layout/LiveInterventionCounter").then((m) => m.LiveInterventionCounter),
-  { ssr: false },
-);
 const ConversionTracker = dynamic(
   () => import("@/components/analytics/ConversionTracker").then((m) => m.ConversionTracker),
   { ssr: false },
@@ -59,7 +55,6 @@ export function ClientEnhancements() {
       {phoneUi ? <FloatingPhoneButton /> : null}
       {heavyWidgets ? (
         <>
-          <LiveInterventionCounter />
           <CallbackWidget />
           <ChatWidget />
           <ConversionTracker />

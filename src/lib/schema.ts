@@ -47,12 +47,6 @@ export function localBusinessJsonLd(args?: {
       addressCountry: "FR",
       addressLocality: args?.cityName,
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: SITE_CONFIG.rating.toFixed(1),
-      reviewCount: String(SITE_CONFIG.reviewCount),
-      bestRating: "5",
-    },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Services Serrurerie 94",

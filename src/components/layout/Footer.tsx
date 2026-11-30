@@ -115,8 +115,7 @@ export function Footer() {
             © {year} {SITE_CONFIG.name}. Tous droits réservés.
           </p>
           <p>
-            {SITE_CONFIG.rating.toFixed(1)}/5 • {SITE_CONFIG.reviewCount} avis •{" "}
-            {SITE_CONFIG.interventionsCount.toLocaleString("fr-FR")} interventions
+            {SITE_CONFIG.openingHours} • Devis gratuit • {SITE_CONFIG.phone}
           </p>
         </div>
       </div>

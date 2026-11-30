@@ -16,12 +16,6 @@ import { buildMetadata } from "@/lib/seo";
 const StatsSection = dynamicImport(() => import("@/components/home/StatsSection").then((m) => m.StatsSection), {
   loading: () => <div className="mx-auto max-w-6xl px-4 py-10"><div className="h-56 animate-pulse rounded-3xl bg-slate-100" /></div>,
 });
-const TestimonialsSection = dynamicImport(
-  () => import("@/components/home/TestimonialsSection").then((m) => m.TestimonialsSection),
-  {
-    loading: () => <div className="mx-auto max-w-6xl px-4 py-10"><div className="h-96 animate-pulse rounded-3xl bg-slate-100" /></div>,
-  },
-);
 const FaqSection = dynamicImport(() => import("@/components/home/FaqSection").then((m) => m.FaqSection), {
   loading: () => <div className="mx-auto max-w-6xl px-4 py-10"><div className="h-96 animate-pulse rounded-3xl bg-slate-100" /></div>,
 });
@@ -59,7 +53,6 @@ export default function Home() {
       <ZonesSection />
       <ZonesInterventionRich />
       <StatsSection />
-      <TestimonialsSection />
       <FaqSection />
       <BlogPreview />
       <FinalCTA />

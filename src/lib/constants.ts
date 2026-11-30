@@ -42,8 +42,6 @@ export const SITE_CONFIG = {
   horairesDetail:
     "Urgence serrurerie : 24h/24, 7j/7 (y compris week-ends et jours fériés). Rendez-vous non urgents : sur créneau selon disponibilité.",
   openingHours: "24h/24 - 7j/7",
-  rating: 4.9,
-  reviewCount: 312,
   interventionsCount: 3200,
   delai: "20 min",
   tagline: "Serrurier agréé 94 • Intervention 20 min • Devis gratuit",

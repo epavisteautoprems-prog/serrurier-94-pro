@@ -55,11 +55,51 @@ function escHtml(s: string): string {
     .replaceAll("'", "&#039;");
 }
 
+/** Adresse qui reçoit les demandes : variable d'environnement Vercel LEADS_TO_EMAIL. */
+function leadsTo(): string {
+  const to = env("LEADS_TO_EMAIL");
+  if (!to) throw new Error("LEADS_TO_EMAIL manquant dans les variables Vercel");
+  return to;
+}
+
+/**
+ * Envoi sans configuration SMTP via FormSubmit (gratuit, sans compte).
+ * Au tout premier envoi, FormSubmit envoie un email d'activation à LEADS_TO_EMAIL :
+ * il faut cliquer sur « Activate Form » une seule fois.
+ */
+async function sendViaFormSubmit(payload: ContactPayload) {
+  const to = leadsTo();
+  const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Origin: SITE_CONFIG.url,
+      Referer: `${SITE_CONFIG.url}/contact`,
+    },
+    body: JSON.stringify({
+      _subject: `Demande ${payload.prestation} · ${payload.ville} · ${payload.urgence}`,
+      _template: "table",
+      _captcha: "false",
+      Prénom: payload.prenom,
+      Téléphone: payload.telephone,
+      Prestation: payload.prestation,
+      Urgence: payload.urgence,
+      Ville: payload.ville,
+      Page: payload.page || "-",
+      Site: SITE_CONFIG.name,
+    }),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new Error(`FormSubmit ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  }
+}
+
 async function sendLeadEmail(args: { payload: ContactPayload; req: Request }) {
   const smtp = readSmtpConfig();
   if (!smtp) {
-    // eslint-disable-next-line no-console
-    console.warn("[contact] SMTP not configured; skipping email.");
+    await sendViaFormSubmit(args.payload);
     return;
   }
 
@@ -77,7 +117,7 @@ async function sendLeadEmail(args: { payload: ContactPayload; req: Request }) {
     env("SMTP_FROM") ??
     (smtp.kind === "host" ? smtp.user : "no-reply@serrurier-94-pro.fr");
 
-  const to = env("LEADS_TO_EMAIL") ?? SITE_CONFIG.email;
+  const to = leadsTo();
 
   const subject = `Demande ${args.payload.prestation} · ${args.payload.ville} · ${args.payload.urgence}`;
   const receivedAt = new Date().toISOString();
@@ -147,7 +187,6 @@ export async function POST(req: Request) {
   if (
     !isNonEmptyString(b.prestation) ||
     !isNonEmptyString(b.urgence) ||
-    !isNonEmptyString(b.ville) ||
     !isNonEmptyString(b.prenom) ||
     !isNonEmptyString(b.telephone)
   ) {
@@ -160,7 +199,7 @@ export async function POST(req: Request) {
   const payload: ContactPayload = {
     prestation: b.prestation.trim(),
     urgence: b.urgence.trim(),
-    ville: b.ville.trim(),
+    ville: isNonEmptyString(b.ville) ? b.ville.trim() : "Non précisée",
     prenom: b.prenom.trim(),
     telephone: sanitizePhone(b.telephone),
     page: isNonEmptyString(b.page) ? b.page.trim() : "",
@@ -180,6 +219,10 @@ export async function POST(req: Request) {
   } catch (err) {
     // eslint-disable-next-line no-console
     console.error("[contact] email error", err);
+    return NextResponse.json(
+      { ok: false, error: `Envoi impossible pour le moment. Appelez-nous au ${SITE_CONFIG.phone}.` },
+      { status: 502 },
+    );
   }
 
   return NextResponse.json({ ok: true });

@@ -13,7 +13,7 @@ export function HeroSection() {
         <div className="grid items-center gap-10 md:grid-cols-2">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white/95">
-              ⭐ {SITE_CONFIG.rating.toFixed(1)}/5 · {SITE_CONFIG.reviewCount} avis Google ·
+              🔒 Disponible 24h/24 · Devis gratuit ·
               Certifié A2P · Garantie décennale
             </p>
 

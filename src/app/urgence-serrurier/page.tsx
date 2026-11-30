@@ -111,7 +111,7 @@ export default function Page() {
             </Link>
           </div>
           <p className="mt-4 text-sm text-white/90">
-            Délai moyen: <strong>{SITE_CONFIG.delai}</strong> • {SITE_CONFIG.rating.toFixed(1)}/5 • {SITE_CONFIG.reviewCount} avis
+            Délai moyen: <strong>{SITE_CONFIG.delai}</strong> • Devis gratuit avant intervention
           </p>
         </div>
 

@@ -82,42 +82,6 @@ export function VillePageTemplate({ slug }: Props) {
     30,
   );
 
-  const testimonials = [
-    {
-      name: pick(["Nadia", "Thomas", "Samir", "Julie", "Mehdi", "Camille"] as const, seed, 2),
-      quartier: pick(
-        ville.quartiers?.length ? ville.quartiers : (["Centre", "Quartier résidentiel", "Secteur commerces"] as const),
-        seed,
-        3,
-      ),
-      text: pick(
-        [
-          "Porte claquée en rentrant. Arrivée rapide, ouverture propre, prix annoncé respecté.",
-          "Clé cassée dans la serrure. Extraction + remplacement cylindre, intervention rassurante.",
-          "Après tentative d’effraction, mise en sécurité le soir même et conseils A2P très utiles.",
-        ] as const,
-        seed,
-        4,
-      ),
-    },
-    {
-      name: pick(["Olivier", "Sarah", "Aïcha", "Karim", "Léa", "Hugo"] as const, seed, 5),
-      quartier: pick(
-        ville.quartiers?.length ? ville.quartiers : (["Centre", "Quartier pavillonnaire", "Proche gare"] as const),
-        seed,
-        6,
-      ),
-      text: pick(
-        [
-          "Serrure bloquée un matin, dépannage efficace et explications claires.",
-          "Changement de serrure 3 points, travail propre et bon rapport qualité/prix.",
-          "Vitre cassée suite à un incident, mise en sécurité puis remplacement rapide.",
-        ] as const,
-        seed,
-        7,
-      ),
-    },
-  ] as const;
 
   const baseFaq = [
     {
@@ -321,20 +285,6 @@ export function VillePageTemplate({ slug }: Props) {
           </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Avis locaux</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {testimonials.map((t) => (
-              <article key={`${t.name}-${t.quartier}`} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">
-                  {t.name} • <span className="text-brand-navy">{t.quartier}</span>
-                </p>
-                <p className="mt-2 text-sm text-amber-600">⭐⭐⭐⭐⭐</p>
-                <p className="mt-3 text-sm text-slate-700">“{t.text}”</p>
-              </article>
-            ))}
-          </div>
-        </section>
 
         <section className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">FAQ serrurier {ville.name}</h2>

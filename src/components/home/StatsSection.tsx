@@ -54,7 +54,7 @@ export function StatsSection() {
     () => [
       { value: SITE_CONFIG.interventionsCount, label: "Interventions réalisées", suffix: "+" },
       { value: 20, label: "Délai moyen d’intervention", suffix: " min" },
-      { value: Math.round(SITE_CONFIG.rating * 10) / 10, label: "Note Google moyenne", suffix: "/5" },
+      { value: 7, label: "Jours sur 7, 24h/24", suffix: "/7" },
       { value: VILLES_94.length, label: "Villes couvertes dans le 94" },
     ],
     [],
