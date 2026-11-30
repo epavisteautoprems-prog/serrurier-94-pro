@@ -18,7 +18,13 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
             <p className="text-base font-semibold text-brand-navy">{SITE_CONFIG.name}</p>
-            <p className="text-sm text-slate-600">{SITE_CONFIG.address}</p>
+            <p className="text-sm text-slate-600">
+            {SITE_CONFIG.locations.map((l) => (
+              <span key={l.postalCode} className="block">
+                {l.streetAddress}, {l.postalCode} {l.addressLocality}
+              </span>
+            ))}
+            </p>
             <p className="text-sm font-medium text-slate-800">Horaires</p>
             <p className="text-sm text-slate-600">{SITE_CONFIG.horairesDetail}</p>
             <Link

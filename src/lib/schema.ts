@@ -1,4 +1,15 @@
-import { SERVICES, SITE_CONFIG, type ServiceItem } from "./constants";
+import { SERVICES, SITE_CONFIG, VILLES_94, type ServiceItem } from "./constants";
+
+function postalAddress(l: { streetAddress: string; postalCode: string; addressLocality: string }) {
+  return {
+    "@type": "PostalAddress",
+    streetAddress: l.streetAddress,
+    postalCode: l.postalCode,
+    addressLocality: l.addressLocality,
+    addressRegion: "Île-de-France",
+    addressCountry: "FR",
+  };
+}
 
 export type WithContext<T> = T & { "@context": "https://schema.org" };
 
@@ -38,15 +49,27 @@ export function localBusinessJsonLd(args?: {
     url,
     telephone: SITE_CONFIG.phone,
     priceRange: "€€",
-    openingHours: ["Mo-Su 00:00-24:00"],
-    areaServed: cityBlock,
-    address: {
-      "@type": "PostalAddress",
-      addressRegion: areaName,
-      postalCode: args?.postalCode ?? "94",
-      addressCountry: "FR",
-      addressLocality: args?.cityName,
-    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    ],
+    areaServed: args?.cityName
+      ? cityBlock
+      : [
+          { "@type": "AdministrativeArea", name: "Val-de-Marne (94)" },
+          ...VILLES_94.map((v) => ({ "@type": "City", name: v.name })),
+        ],
+    address: postalAddress(SITE_CONFIG.locations[0]),
+    location: SITE_CONFIG.locations.map((l) => ({
+      "@type": "Place",
+      name: `${SITE_CONFIG.name} – ${l.name}`,
+      address: postalAddress(l),
+    })),
+    knowsAbout: SERVICES.map((s) => s.name),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Services Serrurerie 94",

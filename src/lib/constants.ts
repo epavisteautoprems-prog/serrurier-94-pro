@@ -37,7 +37,22 @@ export const SITE_CONFIG = {
   googleMapsUrl:
     "https://www.google.com/maps/search/serrurier+val-de-marne+94/@48.79,2.45,11z",
   experienceYears: 15,
-  address: "Val-de-Marne (94), Île-de-France",
+  address: "14 rue Bourdignon, 94100 Saint-Maur-des-Fossés",
+  /** Adresses réelles (doivent correspondre exactement aux fiches Google Business Profile). */
+  locations: [
+    {
+      name: "Saint-Maur-des-Fossés",
+      streetAddress: "14 rue Bourdignon",
+      postalCode: "94100",
+      addressLocality: "Saint-Maur-des-Fossés",
+    },
+    {
+      name: "Le Perreux-sur-Marne",
+      streetAddress: "71 avenue Ledru-Rollin",
+      postalCode: "94170",
+      addressLocality: "Le Perreux-sur-Marne",
+    },
+  ],
   /** Horaires détaillés affichés footer / confiance */
   horairesDetail:
     "Urgence serrurerie : 24h/24, 7j/7 (y compris week-ends et jours fériés). Rendez-vous non urgents : sur créneau selon disponibilité.",

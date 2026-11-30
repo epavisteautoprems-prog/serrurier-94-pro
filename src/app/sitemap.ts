@@ -27,7 +27,8 @@ const STATIC_ROUTES: readonly { path: string; priority: number }[] = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url.replace(/\/+$/, "");
-  const now = new Date();
+  // Date de dernière mise à jour réelle du contenu (à changer quand le contenu change).
+  const now = new Date("2026-11-30");
 
   const staticUrls: MetadataRoute.Sitemap = STATIC_ROUTES.map((r) => ({
     url: `${base}${r.path}`,

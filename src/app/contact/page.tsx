@@ -59,8 +59,15 @@ export default function Page() {
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Informations</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p className="text-sm font-semibold text-slate-900">Zone</p>
-              <p className="mt-2 text-sm text-slate-700">{SITE_CONFIG.address}</p>
+              <p className="text-sm font-semibold text-slate-900">Nos adresses</p>
+              <p className="mt-2 text-sm text-slate-700">
+                {SITE_CONFIG.locations.map((l) => (
+              <span key={l.postalCode} className="block">
+                {l.streetAddress}, {l.postalCode} {l.addressLocality}
+              </span>
+            ))}
+              </p>
+              <p className="mt-2 text-xs text-slate-500">Intervention dans tout le Val-de-Marne (94)</p>
             </div>
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
               <p className="text-sm font-semibold text-slate-900">Horaires</p>
