@@ -12,9 +12,9 @@ export function generateMetadata(): Metadata {
   return buildMetadata(
     serviceMeta({
       slug: "blindage-porte",
-      title: "Blindage de Porte Val-de-Marne (94) | Dès 890€ · Intervention 20 min · 24h/24",
+      title: "Blindage porte 94 · Prix dès 890€, A2P",
       description:
-        "Blindage de porte dans le Val-de-Marne (94): renforts, serrure multipoints, niveaux A2P (BP1/BP2/BP3), conseils assurance, devis gratuit et pose soignée. Garantie décennale selon prestation.",
+        "Blindage de porte dans le Val-de-Marne (94) : renforts, serrure multipoints, A2P. Prix dès 890€ selon la porte, devis gratuit. Appelez pour un diagnostic.",
     }),
   );
 }
@@ -108,7 +108,7 @@ export default function Page() {
             href={SITE_CONFIG.phoneHref}
             className="rounded-xl bg-brand-orange px-6 py-4 text-center text-base font-semibold text-white shadow-sm"
           >
-            📞 {SITE_CONFIG.phone}
+            📞 Devis blindage : {SITE_CONFIG.phone}
           </Link>
           <Link
             href="/contact"

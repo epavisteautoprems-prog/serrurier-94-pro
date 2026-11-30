@@ -30,10 +30,9 @@ export const dynamic = "force-static";
 
 export function generateMetadata(): Metadata {
   return buildMetadata({
-    title:
-      "Serrurier Val-de-Marne (94) | Urgence 24h/24 · Ouverture Porte · Blindage · Devis Gratuit",
+    title: "Serrurier 94 · Val-de-Marne 24h/24",
     description:
-      "Serrurier agréé Val-de-Marne ✓ Intervention en 20 min ✓ Ouverture porte dès 89€ ✓ Blindage A2P ✓ Vitrier urgence ✓ Disponible 24h/24 7j/7. Devis gratuit.",
+      "Serrurier dans le Val-de-Marne (94) 24h/24 et 7j/7 : ouverture de porte dès 89€, changement de serrure, blindage A2P. Devis gratuit, appelez maintenant.",
     path: "/",
   });
 }

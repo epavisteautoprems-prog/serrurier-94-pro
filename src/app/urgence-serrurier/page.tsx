@@ -12,9 +12,9 @@ export function generateMetadata(): Metadata {
   return buildMetadata(
     serviceMeta({
       slug: "urgence-serrurier",
-      title: "Serrurier Urgence Val-de-Marne (94) | Intervention 20 min · 24h/24",
+      title: "Serrurier urgence 94 · 24h/24 et 7j/7",
       description:
-        "Serrurier urgence 94: porte claquée, serrure bloquée, clé cassée, cambriolage, rideau métallique, vitrerie. Intervention rapide 24h/24 7j/7, devis gratuit et prix annoncés.",
+        "Serrurier en urgence dans le 94 : porte claquée, serrure bloquée, clé cassée, cambriolage. Intervention 24h/24, prix annoncé avant. Appelez maintenant.",
     }),
   );
 }

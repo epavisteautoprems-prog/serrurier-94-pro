@@ -12,9 +12,9 @@ export function generateMetadata(): Metadata {
   return buildMetadata(
     serviceMeta({
       slug: "rideau-metallique",
-      title: "Dépannage Rideau Métallique Val-de-Marne (94) | Devis gratuit · Intervention 20 min · 24h/24",
+      title: "Rideau métallique 94 · Dépannage 24h/24",
       description:
-        "Dépannage rideau métallique dans le Val-de-Marne: rideau bloqué, moteur en panne, tablier désaxé, axe/ressorts. Intervention urgence commerces 24h/24, devis gratuit, réparation ou remplacement.",
+        "Dépannage de rideau métallique dans le Val-de-Marne (94) : rideau bloqué, moteur en panne, tablier désaxé. Urgence commerces 24h/24, appelez maintenant.",
     }),
   );
 }
@@ -93,7 +93,7 @@ export default function Page() {
         </nav>
 
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Dépannage Rideau Métallique Val-de-Marne | Urgence Commerce 24h/24
+          Rideau Métallique Val-de-Marne (94) | Dépannage Urgence Commerce 24h/24
         </h1>
         <p className="mt-4 max-w-3xl text-sm text-slate-700">
           Un rideau métallique en panne, c’est souvent une urgence: boutique impossible à ouvrir, fermeture qui ne se fait plus, ou risque de sécurité. Nous intervenons dans tout le Val-de-Marne pour{" "}

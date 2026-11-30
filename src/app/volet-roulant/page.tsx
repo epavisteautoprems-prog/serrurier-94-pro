@@ -12,9 +12,9 @@ export function generateMetadata(): Metadata {
   return buildMetadata(
     serviceMeta({
       slug: "volet-roulant",
-      title: "Réparation Volet Roulant Val-de-Marne (94) | Dès 129€ · Intervention 20 min · 24h/24",
+      title: "Réparation volet roulant 94 · Dès 129€",
       description:
-        "Réparation volet roulant dans le Val-de-Marne (94): volet bloqué, sangle cassée, moteur HS, lames abîmées. Dépannage et motorisation, devis gratuit, intervention rapide 24h/24 7j/7.",
+        "Réparation de volet roulant dans le Val-de-Marne (94) : volet bloqué, sangle cassée, moteur en panne. Dès 129€, devis gratuit. Appelez-nous 24h/24.",
     }),
   );
 }
@@ -107,7 +107,7 @@ export default function Page() {
             href={SITE_CONFIG.phoneHref}
             className="rounded-xl bg-brand-orange px-6 py-4 text-center text-base font-semibold text-white shadow-sm"
           >
-            📞 Dépannage : {SITE_CONFIG.phone}
+            📞 Volet bloqué ? Appelez : {SITE_CONFIG.phone}
           </Link>
           <Link
             href="/contact"
