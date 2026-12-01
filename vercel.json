@@ -20,10 +20,406 @@
       ]
     }
   ],
-  "crons": [
+  "redirects": [
     {
-      "path": "/api/indexnow",
-      "schedule": "15 6 * * *"
+      "source": "/",
+      "destination": "https://www.serrurier-vitrier-94.fr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-propos",
+      "destination": "https://www.serrurier-vitrier-94.fr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blindage-porte",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/blindage-porte-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "https://www.serrurier-vitrier-94.fr/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/changement-serrure",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/changement-serrure-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "https://www.serrurier-vitrier-94.fr/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/depannage-vitrier",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/vitrier-urgence-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/faq",
+      "destination": "https://www.serrurier-vitrier-94.fr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/faux-serruriers",
+      "destination": "https://www.serrurier-vitrier-94.fr/blog/eviter-arnaques-serrurier",
+      "statusCode": 301
+    },
+    {
+      "source": "/mentions-legales",
+      "destination": "https://www.serrurier-vitrier-94.fr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ouverture-porte",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/ouverture-porte-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/ouverture-porte-champigny-sur-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/ouverture-porte-94/champigny-sur-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/ouverture-porte-creteil",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/ouverture-porte-94/creteil",
+      "statusCode": 301
+    },
+    {
+      "source": "/ouverture-porte-le-perreux-sur-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-le-perreux-sur-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/ouverture-porte-maisons-alfort",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/ouverture-porte-94/maisons-alfort",
+      "statusCode": 301
+    },
+    {
+      "source": "/ouverture-porte-saint-maur-des-fosses",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/ouverture-porte-94/saint-maur-des-fosses",
+      "statusCode": 301
+    },
+    {
+      "source": "/ouverture-porte-sans-casse-94",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/ouverture-porte-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/ouverture-porte-vincennes",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/ouverture-porte-94/vincennes",
+      "statusCode": 301
+    },
+    {
+      "source": "/realisations",
+      "destination": "https://www.serrurier-vitrier-94.fr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/rideau-metallique",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/depannage-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-agree-94",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/serrurerie-pro-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-artisan-94",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/serrurerie-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-pas-cher-94",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/serrurerie-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-urgence-94",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/depannage-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/tarifs",
+      "destination": "https://www.serrurier-vitrier-94.fr/blog/tarifs-serrurerie-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/urgence-serrurier",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/depannage-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/volet-roulant",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/depannage-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-creteil",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-creteil",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-vitry-sur-seine",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-vitry-sur-seine",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-saint-maur-des-fosses",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-saint-maur-des-fosses",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-champigny-sur-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-champigny-sur-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-ivry-sur-seine",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-ivry-sur-seine",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-maisons-alfort",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-maisons-alfort",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-fontenay-sous-bois",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-fontenay-sous-bois",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-villejuif",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-villejuif",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-vincennes",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-vincennes",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-alfortville",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-alfortville",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-choisy-le-roi",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-choisy-le-roi",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-le-kremlin-bicetre",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-le-kremlin-bicetre",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-nogent-sur-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-nogent-sur-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-thiais",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-thiais",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-orly",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-orly",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-charenton-le-pont",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-charenton-le-pont",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-cachan",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-cachan",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-l-hay-les-roses",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-l-hay-les-roses",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-sucy-en-brie",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-sucy-en-brie",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-joinville-le-pont",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-joinville-le-pont",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-gentilly",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-gentilly",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-arcueil",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-arcueil",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-chevilly-larue",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-chevilly-larue",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-villeneuve-saint-georges",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-villeneuve-saint-georges",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-le-perreux-sur-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-le-perreux-sur-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-villiers-sur-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-villiers-sur-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-bonneuil-sur-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-bonneuil-sur-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-limeil-brevannes",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-limeil-brevannes",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-chennevieres-sur-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-chennevieres-sur-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-boissy-saint-leger",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-boissy-saint-leger",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-saint-mande",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-saint-mande",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-marolles-en-brie",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-marolles-en-brie",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-noiseau",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-noiseau",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-perigny",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-perigny-sur-yerres",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-santeny",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-santeny",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-valenton",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-valenton",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-villecresnes",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-villecresnes",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-bry-sur-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-bry-sur-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-ablon-sur-seine",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-ablon-sur-seine",
+      "statusCode": 301
+    },
+    {
+      "source": "/serrurier-mandres-les-roses",
+      "destination": "https://www.serrurier-vitrier-94.fr/villes/serrurier-mandres-les-roses",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/serrure-3-points-vs-5-points",
+      "destination": "https://www.serrurier-vitrier-94.fr/blog/serrure-3-points-5-points-difference",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/vitrier-urgence-val-de-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/vitrerie-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/cambriolage-securiser-porte",
+      "destination": "https://www.serrurier-vitrier-94.fr/blog/cambriolage-94-securiser-domicile",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/assurance-serrurerie-remboursement",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/changement-serrure-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/changer-barillet-porte-prix-94",
+      "destination": "https://www.serrurier-vitrier-94.fr/blog/prix-serrurier-val-de-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/prix-serrurier-val-de-marne",
+      "destination": "https://www.serrurier-vitrier-94.fr/blog/prix-serrurier-val-de-marne",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/que-faire-porte-claquee-94",
+      "destination": "https://www.serrurier-vitrier-94.fr/blog/que-faire-porte-claquee-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/choisir-serrure-a2p-certifiee",
+      "destination": "https://www.serrurier-vitrier-94.fr/blog/choisir-serrure-a2p-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/rideau-metallique-panne-que-faire",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/depannage-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/blindage-porte-appartement-94",
+      "destination": "https://www.serrurier-vitrier-94.fr/services/blindage-porte-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/urgence-serrurier-nuit-94",
+      "destination": "https://www.serrurier-vitrier-94.fr/blog/serrurier-urgence-nuit-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "https://www.serrurier-vitrier-94.fr/llms.txt",
+      "statusCode": 301
+    },
+    {
+      "source": "/((?!robots\\.txt$|sitemap\\.xml$|api/|_next/|google[^/]*\\.html$|[^/]+\\.(?:png|jpe?g|webp|avif|svg|ico|txt|xml|js|css)$).*)",
+      "destination": "https://www.serrurier-vitrier-94.fr/",
+      "statusCode": 301
     }
   ]
 }
