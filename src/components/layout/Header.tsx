@@ -27,12 +27,12 @@ export function Header() {
       </div>
 
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 md:py-3 container-safe">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5" aria-label={`${SITE_CONFIG.name} — accueil`}>
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-navy text-white shadow-sm">
+        <Link href="/" className="flex min-w-0 items-center gap-2" aria-label={`${SITE_CONFIG.name} — accueil`}>
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-navy text-white shadow-sm sm:h-10 sm:w-10">
             <KeyIcon size={20} />
           </span>
           <span className="min-w-0 leading-tight">
-            <span className="block truncate text-base font-bold text-brand-navy">{SITE_CONFIG.name}</span>
+            <span className="block truncate text-[15px] font-bold text-brand-navy sm:text-base">{SITE_CONFIG.name}</span>
             <span className="block truncate text-xs text-slate-600">Val-de-Marne (94)</span>
           </span>
         </Link>
