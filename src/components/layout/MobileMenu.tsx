@@ -9,6 +9,7 @@ import { ChevronDownIcon, PhoneIcon } from "@/components/ui/Icons";
 
 const PAGES = [
   { href: "/urgence-serrurier", label: "Urgence serrurier 24h/24" },
+  { href: "/realisations", label: "Nos réalisations (photos)" },
   { href: "/tarifs", label: "Nos tarifs" },
   { href: "/blog", label: "Conseils & guides" },
   { href: "/faq", label: "Questions fréquentes" },

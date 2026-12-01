@@ -12,6 +12,7 @@ const STATIC_ROUTES: readonly { path: string; priority: number }[] = [
   { path: "/depannage-vitrier", priority: 0.95 },
   { path: "/volet-roulant", priority: 0.9 },
   { path: "/tarifs", priority: 0.8 },
+  { path: "/realisations", priority: 0.7 },
   { path: "/faq", priority: 0.8 },
   { path: "/contact", priority: 0.75 },
   { path: "/a-propos", priority: 0.6 },

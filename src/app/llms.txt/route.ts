@@ -20,6 +20,7 @@ export function GET() {
     "## Services et prix de départ",
     ...SERVICES.map((s) => `- [${s.name}](${base}/${s.slug}) : ${s.prix}. ${s.description}`),
     `- [Tous les tarifs](${base}/tarifs)`,
+    `- [Nos réalisations (photos de chantiers)](${base}/realisations)`,
     "",
     "## Villes desservies",
     ...VILLES_94.map((v) => `- [Serrurier ${v.name} (${v.cp})](${base}/serrurier-${v.slug})`),

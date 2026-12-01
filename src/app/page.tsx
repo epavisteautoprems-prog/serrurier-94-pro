@@ -44,7 +44,7 @@ export default function Home() {
       <TrustBar />
       <ServicesGrid />
       <QuoteForm />
-      <Realisations />
+      <Realisations limit={10} />
       <HowItWorks />
       <WhyChooseUs />
       <BrandsPartners />

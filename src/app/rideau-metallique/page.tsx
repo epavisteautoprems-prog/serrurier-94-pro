@@ -5,6 +5,8 @@ import { buildMetadata, serviceMeta } from "@/lib/seo";
 import { faqPageJsonLd, localBusinessJsonLd, serviceJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
+import { Realisations } from "@/components/home/Realisations";
+import { REALISATIONS } from "@/lib/realisations";
 
 const PAGE_PATH = "/rideau-metallique" as const;
 
@@ -156,6 +158,15 @@ export default function Page() {
             </p>
           </div>
         </section>
+
+        <Realisations
+          embedded
+          title="Nos rideaux métalliques posés"
+          intro="Photos réelles de nos chantiers de rideaux métalliques : pose sur devanture et entrée de garage d’immeuble."
+          items={REALISATIONS.filter((r) => r.service === "rideau-metallique")}
+          limit={8}
+          showCta={false}
+        />
 
         <section className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Intervention urgence commerces (24h/24)</h2>

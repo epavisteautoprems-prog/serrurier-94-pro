@@ -5,6 +5,8 @@ import { buildMetadata, serviceMeta } from "@/lib/seo";
 import { faqPageJsonLd, localBusinessJsonLd, serviceJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
+import { Realisations } from "@/components/home/Realisations";
+import { REALISATIONS } from "@/lib/realisations";
 
 const PAGE_PATH = "/changement-serrure" as const;
 
@@ -222,6 +224,15 @@ export default function Page() {
             </div>
           </div>
         </section>
+
+        <Realisations
+          embedded
+          title="Nos serrures posées dans le Val-de-Marne"
+          intro="Photos réelles : serrures multipoints, serrure en applique sur portail, portail avec serrure à code."
+          items={REALISATIONS.filter((r) => r.service === "changement-serrure")}
+          limit={8}
+          showCta={false}
+        />
 
         <section className="mt-12 rounded-3xl border border-slate-200 bg-brand-bg p-6">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Marques & niveau de sécurité (Fichet, Mul‑T‑Lock, Picard, JPM…)</h2>

@@ -3,12 +3,180 @@ export type Realisation = {
   src: string;
   alt: string;
   caption: string;
-  service: "blindage-porte" | "changement-serrure";
+  service: "blindage-porte" | "changement-serrure" | "rideau-metallique" | "porte-cave-garage" | "porte-professionnelle";
+  /** photo en paysage (occupe 2 colonnes dans la galerie) */
+  wide?: boolean;
   /** slug de ville (VILLES_94) quand le chantier est localisé */
   ville?: string;
 };
 
 export const REALISATIONS: readonly Realisation[] = [
+  {
+    src: "/realisations/porte-blindee-double-haussmannienne.webp",
+    alt: "Double porte blindée à moulures dans une entrée haussmannienne",
+    caption: "Double porte blindée à moulures · immeuble haussmannien",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/pose-rideau-metallique-chantier.webp",
+    alt: "Artisan Serrurier 94 Pro en train de poser un rideau métallique sur une devanture",
+    caption: "Pose d’un rideau métallique sur une devanture",
+    service: "rideau-metallique",
+    wide: true,
+  },
+  {
+    src: "/realisations/porte-blindee-rouge-laquee.webp",
+    alt: "Porte blindée rouge laquée posée dans un appartement",
+    caption: "Porte blindée rouge laquée",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/porte-blindee-bleu-canard-multipoints.webp",
+    alt: "Porte blindée bleu canard avec serrure multipoints",
+    caption: "Porte blindée bleu canard · serrure multipoints",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/double-porte-metallique-entrepot.webp",
+    alt: "Double porte métallique anthracite posée sur un entrepôt",
+    caption: "Double porte métallique · entrepôt",
+    service: "porte-professionnelle",
+  },
+  {
+    src: "/realisations/porte-blindee-marron-brillante.webp",
+    alt: "Porte blindée marron brillante posée dans une entrée",
+    caption: "Porte blindée marron brillante",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/rideau-metallique-garage-immeuble.webp",
+    alt: "Rideau métallique galvanisé posé sur l'entrée d'un garage d'immeuble",
+    caption: "Rideau métallique · entrée de garage",
+    service: "rideau-metallique",
+  },
+  {
+    src: "/realisations/serrure-en-applique-portail.webp",
+    alt: "Serrure en applique neuve posée sur un portail en fer",
+    caption: "Serrure en applique sur portail",
+    service: "changement-serrure",
+    wide: true,
+  },
+  {
+    src: "/realisations/porte-blindee-rouge-palier.webp",
+    alt: "Porte blindée rouge sur un palier d'immeuble",
+    caption: "Porte blindée rouge · palier",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/serrure-multipoints-porte-blindee.webp",
+    alt: "Serrure multipoints et poignée dorée sur une porte blindée",
+    caption: "Serrure multipoints · porte blindée",
+    service: "changement-serrure",
+  },
+  {
+    src: "/realisations/porte-blindee-aspect-bois-fonce.webp",
+    alt: "Porte blindée aspect bois foncé dans une entrée",
+    caption: "Porte blindée aspect bois foncé",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/double-porte-anti-panique-commerce.webp",
+    alt: "Double porte métallique avec barre anti-panique dans un commerce",
+    caption: "Double porte anti-panique · commerce",
+    service: "porte-professionnelle",
+  },
+  {
+    src: "/realisations/porte-de-cave-metallique-bleue.webp",
+    alt: "Porte de cave métallique bleue posée dans un sous-sol",
+    caption: "Porte de cave métallique",
+    service: "porte-cave-garage",
+  },
+  {
+    src: "/realisations/portail-coulissant-serrure-a-code.webp",
+    alt: "Portail coulissant noir avec serrure à code",
+    caption: "Portail coulissant · serrure à code",
+    service: "changement-serrure",
+    wide: true,
+  },
+  {
+    src: "/realisations/porte-blindee-blanche-judas.webp",
+    alt: "Porte blindée blanche avec judas",
+    caption: "Porte blindée blanche avec judas",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/porte-metallique-immeuble-escalier.webp",
+    alt: "Porte métallique anthracite posée dans une cage d'escalier",
+    caption: "Porte métallique · cage d’escalier",
+    service: "porte-professionnelle",
+  },
+  {
+    src: "/realisations/porte-blindee-moulures-anthracite.webp",
+    alt: "Porte blindée anthracite à moulures classiques",
+    caption: "Porte blindée à moulures · anthracite",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/porte-de-garage-basculante.webp",
+    alt: "Porte de garage basculante blanche",
+    caption: "Porte de garage basculante",
+    service: "porte-cave-garage",
+    wide: true,
+  },
+  {
+    src: "/realisations/porte-blindee-beige-appartement.webp",
+    alt: "Porte blindée beige dans un appartement",
+    caption: "Porte blindée beige · appartement",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/porte-metallique-local-ferme-porte.webp",
+    alt: "Porte métallique avec ferme-porte dans un local",
+    caption: "Porte métallique avec ferme-porte · local",
+    service: "porte-professionnelle",
+  },
+  {
+    src: "/realisations/porte-blindee-blanche-interphone.webp",
+    alt: "Porte blindée blanche dans une entrée d'appartement",
+    caption: "Porte blindée blanche · entrée",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/porte-de-cave-metallique-grise.webp",
+    alt: "Porte de cave métallique grise dans un couloir de caves",
+    caption: "Porte de cave métallique grise",
+    service: "porte-cave-garage",
+  },
+  {
+    src: "/realisations/porte-blindee-grise-moderne.webp",
+    alt: "Porte blindée gris clair moderne",
+    caption: "Porte blindée gris clair",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/double-porte-aluminium-vitree-commerce.webp",
+    alt: "Double porte en aluminium vitrée posée sur un commerce",
+    caption: "Double porte alu vitrée · commerce",
+    service: "porte-professionnelle",
+  },
+  {
+    src: "/realisations/porte-blindee-blanche-maison-bois.webp",
+    alt: "Porte blindée blanche sur une maison en bardage bois",
+    caption: "Porte blindée blanche · maison",
+    service: "blindage-porte",
+  },
+  {
+    src: "/realisations/porte-de-cave-blindee-gris-clair.webp",
+    alt: "Porte de cave blindée gris clair dans un sous-sol",
+    caption: "Porte de cave blindée",
+    service: "porte-cave-garage",
+  },
+  {
+    src: "/realisations/porte-blindee-grise-local-technique.webp",
+    alt: "Porte blindée grise donnant sur un local technique",
+    caption: "Porte blindée grise · local technique",
+    service: "blindage-porte",
+  },
   {
     src: "/realisations/pose-blindage-saint-maur-des-fosses.webp",
     alt: "Pose d'un blindage de porte en cours à Saint-Maur-des-Fossés",
@@ -85,3 +253,11 @@ export const REALISATIONS: readonly Realisation[] = [
 export function realisationsForVille(slug: string) {
   return REALISATIONS.filter((r) => r.ville === slug);
 }
+
+export const REALISATION_CATEGORIES = [
+  { key: "blindage-porte", label: "Portes blindées", href: "/blindage-porte" },
+  { key: "changement-serrure", label: "Serrures et portails", href: "/changement-serrure" },
+  { key: "rideau-metallique", label: "Rideaux métalliques", href: "/rideau-metallique" },
+  { key: "porte-professionnelle", label: "Portes de locaux, commerces et immeubles", href: "/contact" },
+  { key: "porte-cave-garage", label: "Portes de cave et de garage", href: "/contact" },
+] as const;

@@ -7,9 +7,9 @@ const NAV = [
   { href: "/urgence-serrurier", label: "Urgence" },
   { href: "/ouverture-porte", label: "Ouverture de porte" },
   { href: "/blindage-porte", label: "Blindage" },
+  { href: "/realisations", label: "Réalisations" },
   { href: "/tarifs", label: "Tarifs" },
   { href: "/blog", label: "Conseils" },
-  { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

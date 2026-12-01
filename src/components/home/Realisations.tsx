@@ -12,6 +12,8 @@ type Props = {
   showCta?: boolean;
   /** true = intégré dans une page qui a déjà son conteneur */
   embedded?: boolean;
+  /** lien « Voir toutes nos réalisations » */
+  showAllLink?: boolean;
 };
 
 export function Realisations({
@@ -21,6 +23,7 @@ export function Realisations({
   limit = 8,
   showCta = true,
   embedded = false,
+  showAllLink = true,
 }: Props) {
   const list = items.slice(0, limit);
   if (list.length === 0) return null;
@@ -31,15 +34,18 @@ export function Realisations({
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{title}</h2>
         <p className="mt-3 max-w-2xl text-sm text-slate-700 sm:text-base">{intro}</p>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-8 grid grid-flow-dense grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {list.map((r) => (
-            <figure key={r.src} className="group overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200">
-              <div className="relative aspect-[3/4]">
+            <figure
+              key={r.src}
+              className={`group overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200 ${r.wide ? "col-span-2" : ""}`}
+            >
+              <div className={`relative ${r.wide ? "aspect-[3/2]" : "aspect-[3/4]"}`}>
                 <Image
                   src={r.src}
                   alt={r.alt}
                   fill
-                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  sizes={r.wide ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
                   className="object-cover transition duration-300 group-hover:scale-[1.03]"
                 />
               </div>
@@ -47,6 +53,14 @@ export function Realisations({
             </figure>
           ))}
         </div>
+
+        {showAllLink ? (
+          <p className="mt-6 text-center">
+            <Link href="/realisations" className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:underline">
+              Voir toutes nos réalisations ({REALISATIONS.length} chantiers) →
+            </Link>
+          </p>
+        ) : null}
 
         {showCta ? (
           <div className="mt-8 flex flex-col items-start gap-3 rounded-2xl bg-brand-bg p-5 sm:flex-row sm:items-center sm:justify-between">

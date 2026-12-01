@@ -100,6 +100,9 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap gap-6 border-t border-slate-200 pt-8 text-sm text-slate-700">
+          <Link className="hover:text-brand-navy" href="/realisations">
+            Nos réalisations
+          </Link>
           <Link className="hover:text-brand-navy" href="/a-propos">
             À propos
           </Link>
