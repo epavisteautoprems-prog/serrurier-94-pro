@@ -38,7 +38,7 @@ export default function OpenGraphImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 22, fontWeight: 700, opacity: 0.95 }}>{SITE_CONFIG.name}</div>
-            <div style={{ fontSize: 16, opacity: 0.9 }}>Val-de-Marne (94) · {SITE_CONFIG.openingHours}</div>
+            <div style={{ fontSize: 16, opacity: 0.9 }}>{`Val-de-Marne (94) · ${SITE_CONFIG.openingHours}`}</div>
           </div>
         </div>
 
@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
             Serrurier Val-de-Marne (94)
           </div>
           <div style={{ fontSize: 28, fontWeight: 600, opacity: 0.95 }}>
-            Urgence 24h/24 · Intervention {SITE_CONFIG.delai} · Devis gratuit
+            {`Urgence 24h/24 · Intervention ${SITE_CONFIG.delai} · Devis gratuit`}
           </div>
           <div style={{ fontSize: 22, opacity: 0.95 }}>
             Ouverture de porte · Changement serrure · Blindage · Vitrier · Rideau métallique
@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontSize: 20, opacity: 0.95 }}>📞 {SITE_CONFIG.phone}</div>
+          <div style={{ fontSize: 20, opacity: 0.95 }}>{`📞 ${SITE_CONFIG.phone}`}</div>
           <div style={{ fontSize: 18, opacity: 0.9 }}>{SITE_CONFIG.url.replace(/^https?:\/\//, "")}</div>
         </div>
       </div>

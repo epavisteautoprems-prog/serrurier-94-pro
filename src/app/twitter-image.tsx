@@ -44,12 +44,12 @@ export default function TwitterImage() {
             Serrurier 94 · Urgence 24h/24
           </div>
           <div style={{ fontSize: 28, fontWeight: 600, opacity: 0.95 }}>
-            Intervention {SITE_CONFIG.delai} · Prix annoncés · Devis gratuit
+            {`Intervention ${SITE_CONFIG.delai} · Prix annoncés · Devis gratuit`}
           </div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontSize: 20, opacity: 0.95 }}>📞 {SITE_CONFIG.phone}</div>
+          <div style={{ fontSize: 20, opacity: 0.95 }}>{`📞 ${SITE_CONFIG.phone}`}</div>
           <div style={{ fontSize: 18, opacity: 0.9 }}>{SITE_CONFIG.url.replace(/^https?:\/\//, "")}</div>
         </div>
       </div>
