@@ -51,7 +51,8 @@ export function Header() {
             className="inline-flex items-center gap-2 rounded-full bg-brand-orange px-3.5 py-2.5 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-orange-700 hover:shadow-lg sm:px-4 sm:text-base"
           >
             <PhoneIcon size={18} />
-            <span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>
+            <span className="whitespace-nowrap sm:hidden">Appeler</span>
+            <span className="hidden whitespace-nowrap sm:inline">{SITE_CONFIG.phone}</span>
           </Link>
           <MobileMenu />
         </div>
