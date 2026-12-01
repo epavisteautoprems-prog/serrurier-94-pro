@@ -24,6 +24,10 @@ const STATIC_ROUTES: readonly { path: string; priority: number }[] = [
   { path: "/serrurier-artisan-94", priority: 0.88 },
   { path: "/ouverture-porte-saint-maur-des-fosses", priority: 0.9 },
   { path: "/ouverture-porte-le-perreux-sur-marne", priority: 0.9 },
+  { path: "/ouverture-porte-creteil", priority: 0.88 },
+  { path: "/ouverture-porte-vincennes", priority: 0.88 },
+  { path: "/ouverture-porte-champigny-sur-marne", priority: 0.88 },
+  { path: "/ouverture-porte-maisons-alfort", priority: 0.88 },
   { path: "/faux-serruriers", priority: 0.85 },
 ] as const;
 

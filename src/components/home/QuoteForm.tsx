@@ -83,6 +83,7 @@ export function QuoteForm({ defaultVille }: { defaultVille?: string }) {
       const data: unknown = await res.json().catch(() => null);
       if (res.ok && isApiOk(data)) {
         setStatus("sent");
+        (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead", { method: "formulaire", page_path: window.location.pathname });
         setMessage("Demande envoyée. Un serrurier vous rappelle rapidement.");
         setPrenom("");
         setTelephone("");

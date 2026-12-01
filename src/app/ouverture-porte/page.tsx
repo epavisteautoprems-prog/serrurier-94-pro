@@ -304,6 +304,28 @@ export default function Page() {
         </section>
 
 
+        <section className="mt-12 rounded-3xl border border-slate-200 bg-brand-bg p-6">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Ouverture de porte par ville</h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { href: "/ouverture-porte-saint-maur-des-fosses", label: "Saint-Maur-des-Fossés" },
+              { href: "/ouverture-porte-le-perreux-sur-marne", label: "Le Perreux-sur-Marne" },
+              { href: "/ouverture-porte-creteil", label: "Créteil" },
+              { href: "/ouverture-porte-vincennes", label: "Vincennes" },
+              { href: "/ouverture-porte-champigny-sur-marne", label: "Champigny-sur-Marne" },
+              { href: "/ouverture-porte-maisons-alfort", label: "Maisons-Alfort" },
+            ].map((x) => (
+              <Link
+                key={x.href}
+                href={x.href}
+                className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:border-slate-300 hover:text-brand-navy"
+              >
+                Ouverture de porte {x.label} →
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <section className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Nos villes les plus demandées</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">

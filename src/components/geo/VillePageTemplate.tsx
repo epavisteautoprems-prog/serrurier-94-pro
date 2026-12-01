@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { notFound } from "next/navigation";
-import { SERVICES, SITE_CONFIG, getVilleBySlug } from "@/lib/constants";
+import { OUVERTURE_PORTE_VILLES, SERVICES, SITE_CONFIG, getVilleBySlug } from "@/lib/constants";
 import { faqPageJsonLd, localBusinessJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
@@ -265,7 +265,7 @@ export function VillePageTemplate({ slug }: Props) {
           <p className="mt-3 text-sm leading-7 text-slate-700">
             Nous intervenons dans toute la commune, notamment : <strong>{quartiers}</strong>. Indiquez l’accès (code, interphone, parking) pour optimiser le délai.
           </p>
-          {localAddress ? (
+          {(OUVERTURE_PORTE_VILLES as readonly string[]).includes(ville.slug) ? (
             <p className="mt-3 text-sm leading-7 text-slate-700">
               Porte claquée ou clés perdues ?{" "}
               <Link className="font-semibold text-brand-navy hover:underline" href={`/ouverture-porte-${slug}`}>

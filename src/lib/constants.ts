@@ -660,3 +660,13 @@ export function getVilleBySlug(slug: string): Ville94 | undefined {
   return VILLES_94.find((v) => v.slug === slug);
 }
 
+
+/** Villes disposant d'une page dédiée « ouverture de porte + ville ». */
+export const OUVERTURE_PORTE_VILLES = [
+  "saint-maur-des-fosses",
+  "le-perreux-sur-marne",
+  "creteil",
+  "vincennes",
+  "champigny-sur-marne",
+  "maisons-alfort",
+] as const;
