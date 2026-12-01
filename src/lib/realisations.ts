@@ -3,7 +3,7 @@ export type Realisation = {
   src: string;
   alt: string;
   caption: string;
-  service: "blindage-porte" | "changement-serrure" | "rideau-metallique" | "porte-cave-garage" | "porte-professionnelle";
+  service: "blindage-porte" | "changement-serrure" | "rideau-metallique" | "porte-cave-garage" | "porte-professionnelle" | "depannage-vitrier";
   /** photo en paysage (occupe 2 colonnes dans la galerie) */
   wide?: boolean;
   /** slug de ville (VILLES_94) quand le chantier est localisé */
@@ -47,6 +47,31 @@ export const REALISATIONS: readonly Realisation[] = [
     alt: "Porte blindée marron brillante posée dans une entrée",
     caption: "Porte blindée marron brillante",
     service: "blindage-porte",
+  },
+  {
+    src: "/realisations/devanture-vitree-commerce-pose.webp",
+    alt: "Devanture vitrée de commerce posée par Serrurier 94 Pro",
+    caption: "Pose d’une devanture vitrée · commerce",
+    service: "depannage-vitrier",
+    wide: true,
+  },
+  {
+    src: "/realisations/vitrine-boutique-remplacement-vitrage.webp",
+    alt: "Grande vitrine de boutique après remplacement du vitrage",
+    caption: "Remplacement de vitrine · boutique",
+    service: "depannage-vitrier",
+  },
+  {
+    src: "/realisations/vitrine-agence-remplacement-vitrage.webp",
+    alt: "Vitrine d'agence après remplacement du vitrage",
+    caption: "Remplacement de vitrine · agence",
+    service: "depannage-vitrier",
+  },
+  {
+    src: "/realisations/verriere-remplacement-vitrage.webp",
+    alt: "Verrière en cours de remplacement des vitrages, échafaudage en place",
+    caption: "Remplacement des vitrages d’une verrière",
+    service: "depannage-vitrier",
   },
   {
     src: "/realisations/rideau-metallique-garage-immeuble.webp",
@@ -258,6 +283,7 @@ export const REALISATION_CATEGORIES = [
   { key: "blindage-porte", label: "Portes blindées", href: "/blindage-porte" },
   { key: "changement-serrure", label: "Serrures et portails", href: "/changement-serrure" },
   { key: "rideau-metallique", label: "Rideaux métalliques", href: "/rideau-metallique" },
+  { key: "depannage-vitrier", label: "Vitrines et vitrages", href: "/depannage-vitrier" },
   { key: "porte-professionnelle", label: "Portes de locaux, commerces et immeubles", href: "/contact" },
   { key: "porte-cave-garage", label: "Portes de cave et de garage", href: "/contact" },
 ] as const;

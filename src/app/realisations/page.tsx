@@ -14,7 +14,7 @@ const PAGE_PATH = "/realisations" as const;
 export function generateMetadata(): Metadata {
   return buildMetadata({
     title: "Nos réalisations : portes blindées, serrures, rideaux métalliques (94)",
-    description: `${REALISATIONS.length} photos réelles de nos chantiers dans le Val-de-Marne : portes blindées, serrures multipoints, rideaux métalliques, portes de cave et de local. Devis gratuit.`,
+    description: `${REALISATIONS.length} photos réelles de nos chantiers dans le Val-de-Marne : portes blindées, serrures, rideaux métalliques, vitrines, portes de cave et de local. Devis gratuit.`,
     path: PAGE_PATH,
   });
 }
@@ -40,7 +40,7 @@ export default function Page() {
         </h1>
         <p className="mt-4 max-w-3xl text-base text-slate-700">
           Toutes les photos de cette page sont de vrais chantiers réalisés par {SITE_CONFIG.name} : portes blindées,
-          serrures, rideaux métalliques, portes de cave, de garage et de locaux professionnels. Les numéros de rue et les
+          serrures, rideaux métalliques, vitrines, portes de cave, de garage et de locaux professionnels. Les numéros de rue et les
           éléments personnels de nos clients ont été floutés.
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
