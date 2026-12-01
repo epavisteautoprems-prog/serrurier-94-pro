@@ -14,7 +14,7 @@ export function HeroSection() {
     <section className="relative overflow-hidden bg-gradient-to-br from-[#141b6b] via-brand-navy to-[#283593] text-white">
       <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-8 sm:pb-16 sm:pt-14 container-safe">
         <div className="grid items-center gap-10 md:grid-cols-[1.15fr_1fr]">
-          <div>
+          <div className="animate-fade-up">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15">
               <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden />
               Disponible maintenant · 24h/24 et 7j/7
@@ -32,7 +32,7 @@ export function HeroSection() {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand-orange px-6 py-4 text-lg font-bold text-white shadow-lg shadow-black/20 transition hover:bg-orange-700"
+                className="btn-shine inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand-orange px-6 py-4 text-lg font-bold text-white shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-orange-700"
               >
                 <PhoneIcon size={22} />
                 <span className="whitespace-nowrap">Appeler le {SITE_CONFIG.phone}</span>
@@ -65,7 +65,7 @@ export function HeroSection() {
             </ul>
           </div>
 
-          <div className="relative hidden md:block">
+          <div className="relative hidden animate-fade-up delay-200 md:block">
             <div className="relative aspect-square overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/20">
               <Image
                 src="/realisations/artisan-serrurier-val-de-marne.webp"

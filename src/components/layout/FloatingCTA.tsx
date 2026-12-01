@@ -9,7 +9,7 @@ export function FloatingCTA() {
       <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2.5" style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}>
         <Link
           href={SITE_CONFIG.phoneHref}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-orange px-4 py-3 text-base font-bold text-white shadow-sm"
+          className="btn-shine flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-orange px-4 py-3 text-base font-bold text-white shadow-sm"
         >
           <PhoneIcon size={18} />
           <span className="whitespace-nowrap">Appeler · {SITE_CONFIG.phone}</span>

@@ -11,7 +11,7 @@ export function FloatingPhoneButton() {
       <Link
         href={SITE_CONFIG.phoneHref}
         aria-label={`Appeler ${SITE_CONFIG.name} au ${SITE_CONFIG.phone}`}
-        className="flex items-center gap-2 rounded-full bg-brand-orange px-5 py-3 text-sm font-bold text-white shadow-xl ring-4 ring-white transition hover:bg-orange-700"
+        className="animate-soft-pulse flex items-center gap-2 rounded-full bg-brand-orange px-5 py-3 text-sm font-bold text-white shadow-xl ring-4 ring-white transition hover:bg-orange-700"
       >
         <PhoneIcon size={18} />
         <span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>

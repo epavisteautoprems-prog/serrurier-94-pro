@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
 import { KeyIcon, PhoneIcon } from "@/components/ui/Icons";
+import { MobileMenu } from "@/components/layout/MobileMenu";
 
 const NAV = [
   { href: "/urgence-serrurier", label: "Urgence" },
@@ -38,19 +39,22 @@ export function Header() {
 
         <nav className="hidden items-center gap-6 text-sm font-medium text-slate-700 lg:flex" aria-label="Navigation principale">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="transition hover:text-brand-navy">
+            <Link key={item.href} href={item.href} className="relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand-orange after:transition-transform hover:text-brand-navy hover:after:scale-x-100">
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <Link
-          href={SITE_CONFIG.phoneHref}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-orange px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-orange-700 sm:text-base"
-        >
-          <PhoneIcon size={18} />
-          <span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>
-        </Link>
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            href={SITE_CONFIG.phoneHref}
+            className="inline-flex items-center gap-2 rounded-full bg-brand-orange px-3.5 py-2.5 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-orange-700 hover:shadow-lg sm:px-4 sm:text-base"
+          >
+            <PhoneIcon size={18} />
+            <span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>
+          </Link>
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );

@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingCTA } from "@/components/layout/FloatingCTA";
 import { ClientEnhancements } from "@/components/analytics/ClientEnhancements";
 import { CallAnalytics } from "@/components/analytics/CallAnalytics";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -71,6 +72,7 @@ export default function RootLayout({
         <FloatingCTA />
         <ClientEnhancements />
         <CallAnalytics />
+        <RevealOnScroll />
       </body>
     </html>
   );

@@ -56,7 +56,7 @@ export function Realisations({
             <div className="flex w-full gap-2 sm:w-auto">
               <Link
                 href={SITE_CONFIG.phoneHref}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-orange px-5 py-3 text-sm font-bold text-white hover:bg-orange-700 sm:flex-none"
+                className="btn-shine inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-orange px-5 py-3 text-sm font-bold text-white hover:bg-orange-700 sm:flex-none"
               >
                 <PhoneIcon size={16} />
                 <span className="whitespace-nowrap">{SITE_CONFIG.phone}</span>
